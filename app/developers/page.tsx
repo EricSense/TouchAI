@@ -8,9 +8,9 @@ export default function DevelopersPage() {
         <p className="kicker">TouchAI developer surface</p>
         <h1>Call the gateway. Keep the application request the same.</h1>
         <p className="lede-copy">
-          The console is a client of the TAP Gateway. A developer can discover
-          devices, run one action, or step through a session. Models propose.
-          The gateway authorizes, dispatches, and verifies.
+          The console is a client of the TAP Gateway. A signed-in developer can
+          discover devices, run one action, or step through a session. Models
+          propose. The gateway authorizes, dispatches, and verifies.
         </p>
 
         <h2>Discover</h2>
@@ -27,9 +27,8 @@ export default function DevelopersPage() {
   }'`}</pre>
         <p>
           Use <code>northstar</code> or <code>meridian-gantry-1</code> without
-          changing the intent. A restricted-bay move also needs{" "}
-          <code>approval</code> set to <code>approve</code> or{" "}
-          <code>reject</code>.
+          changing the intent. A restricted-bay move stays pending until a
+          different approver decides it on the session route.
         </p>
 
         <h2>Step through a session</h2>

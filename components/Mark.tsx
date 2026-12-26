@@ -8,11 +8,15 @@ export function Mark({ size = 36 }: { size?: number }) {
       className="mark"
     >
       <rect x="8" y="8" width="64" height="64" rx="16" fill="#163f86" />
+      <circle cx="28" cy="50" r="6" fill="#ffffff" />
       <path
-        d="M28 52V28h10.5c7.2 0 11.5 3.6 11.5 9.4 0 5.9-4.3 9.5-11.5 9.5H36V52h-8zm8-12.2h2.2c2.8 0 4.4-1.3 4.4-3.4s-1.6-3.3-4.4-3.3H36v6.7z"
-        fill="#ffffff"
+        d="M32 46 L46 32"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="5"
+        strokeLinecap="round"
       />
-      <circle cx="54" cy="50" r="5" fill="#49c0f5" />
+      <circle cx="50" cy="28" r="6" fill="#49c0f5" />
     </svg>
   );
 }

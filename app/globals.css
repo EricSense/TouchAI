@@ -74,23 +74,11 @@ summary:focus-visible {
   gap: 12px;
 }
 
-.brand span {
-  display: flex;
-  flex-direction: column;
-}
-
 .wordmark {
   font-size: 20px;
   font-weight: 560;
   letter-spacing: -0.03em;
   color: #2b2b2b;
-}
-
-.product-line {
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--blue-deep);
 }
 
 .site-nav {

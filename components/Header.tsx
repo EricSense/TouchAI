@@ -6,10 +6,7 @@ export function Header({ active }: { active: "console" | "protocol" | "developer
     <header className="site-header">
       <Link href="/" className="brand">
         <Mark />
-        <span>
-          <span className="wordmark">TouchAI</span>
-          <span className="product-line">Billion Universe</span>
-        </span>
+        <span className="wordmark">TouchAI</span>
       </Link>
       <nav className="site-nav" aria-label="Primary">
         <Link href="/" aria-current={active === "console" ? "page" : undefined}>

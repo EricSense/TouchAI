@@ -1,6 +1,6 @@
 # TouchAI
 
-TouchAI is neutral infrastructure for models, agents, software, and machines. It is the flagship product of Billion Universe.
+TouchAI is neutral infrastructure for models, agents, software, and machines.
 
 The working product in this repository is the TAP Gateway. An operator states an intent. A model proposes a Touch Actuation Protocol (TAP) action. The gateway checks identity and permission, translates the authorized action into a machine dialect, and verifies the outcome from sensor readings.
 

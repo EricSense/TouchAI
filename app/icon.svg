@@ -1,14 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
   <rect width="80" height="80" fill="#ffffff"/>
-  <defs>
-    <linearGradient id="bu" x1="20" y1="8" x2="60" y2="74">
-      <stop offset="0%" stop-color="#49c0f5"/>
-      <stop offset="48%" stop-color="#1d74c9"/>
-      <stop offset="100%" stop-color="#163f86"/>
-    </linearGradient>
-  </defs>
-  <circle cx="40" cy="40" r="7.2" fill="#1a56b0"/>
-  <circle cx="40" cy="40" r="13.5" fill="none" stroke="url(#bu)" stroke-width="3.1" stroke-linecap="round" stroke-dasharray="58 40" transform="rotate(210 40 40)"/>
-  <circle cx="40" cy="40" r="21.5" fill="none" stroke="url(#bu)" stroke-width="4" stroke-linecap="round" stroke-dasharray="92 52" transform="rotate(28 40 40)"/>
-  <circle cx="40" cy="40" r="30" fill="none" stroke="url(#bu)" stroke-width="5" stroke-linecap="round" stroke-dasharray="128 72" transform="rotate(196 40 40)"/>
+  <rect x="8" y="8" width="64" height="64" rx="16" fill="#163f86"/>
+  <circle cx="28" cy="50" r="6" fill="#ffffff"/>
+  <path d="M32 46 L46 32" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="50" cy="28" r="6" fill="#49c0f5"/>
 </svg>

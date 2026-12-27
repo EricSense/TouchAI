@@ -20,8 +20,11 @@ The reference models, organizations, and cells are demonstration fixtures. This 
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
+
+The gateway stores sessions in PostgreSQL. Local development uses `DATABASE_URL` and `TAP_DEV_AUTH=1`. Production uses Supabase. See `docs/mvp-backend.md`.
 
 The gateway console is the home page. The protocol draft is at `/protocol`. The HTTP examples are at `/developers`.
 

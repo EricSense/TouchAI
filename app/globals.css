@@ -42,8 +42,44 @@ a {
 
 button,
 textarea,
-select {
+select,
+input {
   font: inherit;
+}
+
+.auth-panel {
+  max-width: 460px;
+}
+
+.auth-panel h1 {
+  margin-bottom: 8px;
+}
+
+.auth-panel form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.auth-panel input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--white);
+}
+
+.account-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.account-bar p {
+  margin: 0;
+  color: var(--body);
 }
 
 button:focus-visible,

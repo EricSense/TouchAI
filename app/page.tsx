@@ -1,3 +1,4 @@
+import { AuthGate } from "@/components/AuthGate";
 import { Console } from "@/components/Console";
 import { Header } from "@/components/Header";
 
@@ -6,7 +7,9 @@ export default function HomePage() {
     <>
       <Header active="console" />
       <main className="shell">
-        <Console />
+        <AuthGate>
+          <Console />
+        </AuthGate>
       </main>
     </>
   );

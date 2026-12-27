@@ -53,6 +53,7 @@ export function Console() {
   const [proof, setProof] = useState<ProofRow[] | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [hostedAvailable, setHostedAvailable] = useState(false);
+  const [grantedActors, setGrantedActors] = useState<ActorId[] | null>(null);
   const [gatewayError, setGatewayError] = useState<string | null>(null);
   const runId = useRef(0);
 
@@ -60,20 +61,34 @@ export function Console() {
     let cancelled = false;
     async function connect() {
       try {
-        const [sessionResponse, discoverResponse] = await Promise.all([
-          fetch("/api/tap/session", { method: "POST" }),
-          fetch("/api/tap/discover"),
-        ]);
-        const created = await sessionResponse.json();
+        const savedId = sessionStorage.getItem("tap.session");
+        const discoverResponse = await fetch("/api/tap/discover");
         const catalog = await discoverResponse.json();
+        let sessionResponse = savedId
+          ? await fetch(`/api/tap/session/${savedId}`)
+          : await fetch("/api/tap/session", { method: "POST" });
+        if (savedId && sessionResponse.status === 404) {
+          sessionResponse = await fetch("/api/tap/session", { method: "POST" });
+        }
+        const created = await sessionResponse.json();
         if (cancelled) return;
-        if (!sessionResponse.ok || !created.session) {
-          setGatewayError("The TAP gateway did not start a session.");
+        if (!discoverResponse.ok || !sessionResponse.ok || !created.session) {
+          setGatewayError(created.error || "The TAP gateway did not start a session.");
           return;
         }
+        sessionStorage.setItem("tap.session", created.id);
         setSessionId(created.id);
         setSession(created.session);
+        if (created.session.intent) setIntent(created.session.intent);
+        if (created.session.modelId) setModelId(created.session.modelId);
+        if (created.session.deviceId) setDeviceId(created.session.deviceId);
+        if (created.session.actorId) setActorId(created.session.actorId);
         setHostedAvailable(Boolean(catalog.hostedModel));
+        setGrantedActors(
+          Array.isArray(catalog.actors)
+            ? catalog.actors.map((actor: { id: ActorId }) => actor.id)
+            : null,
+        );
       } catch {
         if (!cancelled) setGatewayError("The TAP gateway could not be reached.");
       }
@@ -381,7 +396,9 @@ export function Console() {
 
           <fieldset>
             <legend>Actor</legend>
-            {(Object.keys(ACTORS) as ActorId[]).map((id) => (
+            {(Object.keys(ACTORS) as ActorId[])
+              .filter((id) => !grantedActors || grantedActors.includes(id) || id === actorId)
+              .map((id) => (
               <label key={id} className={actorId === id ? "choice active" : "choice"}>
                 <input
                   type="radio"
